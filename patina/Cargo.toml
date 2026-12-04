@@ -1,0 +1,30 @@
+[package]
+name = "patina"
+version = "0.1.0"
+edition = "2021"
+description = "Patina: a lightweight prototype browser with a native egui shell"
+
+[dependencies]
+eframe = "0.29"          # egui + native window/glue
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+url = "2"
+dirs = "5"
+wry = "0.50"             # OS web view (WKWebView / WebView2); pin/adjust if the API moved
+
+# --- Real Chromium engine -------------------------------------------------
+# Uncomment after checking https://github.com/tauri-apps/cef-rs for the current
+# version, then build with:  cargo run --features cef
+# (Not enabled by default: cargo must resolve optional deps even when unused,
+#  and the CEF binary download is large.)
+#
+# cef = { version = "<pin the current release>", optional = true }
+#
+# [features]
+# default = []
+# cef = ["dep:cef"]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
